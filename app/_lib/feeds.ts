@@ -72,3 +72,19 @@ export async function getFeaturedRepos(limit = 9): Promise<{ repos: Repo[]; cura
     return { repos: [], curated: false };
   }
 }
+
+export type GitHubStats = { publicRepos: number; since: string; followers: number };
+
+export async function getGitHubStats(): Promise<GitHubStats | null> {
+  try {
+    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}`, {
+      headers: { Accept: "application/vnd.github+json" },
+      next: { revalidate: HOUR },
+    });
+    if (!res.ok) return null;
+    const u = (await res.json()) as { public_repos: number; created_at: string; followers: number };
+    return { publicRepos: u.public_repos, since: u.created_at.slice(0, 4), followers: u.followers };
+  } catch {
+    return null;
+  }
+}

@@ -10,6 +10,7 @@ import "./about.css";
 import "./stack-notes.css";
 import "./work.css";
 import "./menu.css";
+import "./home.css";
 import { SiteShell } from "./_components/SiteShell";
 import { siteUrl } from "./_lib/site-url";
 
