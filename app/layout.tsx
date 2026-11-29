@@ -11,6 +11,7 @@ import "./stack-notes.css";
 import "./work.css";
 import "./menu.css";
 import "./home.css";
+import "./systems.css";
 import { SiteShell } from "./_components/SiteShell";
 import { siteUrl } from "./_lib/site-url";
 

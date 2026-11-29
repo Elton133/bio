@@ -9,8 +9,8 @@ import { projects, routeMeta } from "../_data/site";
 import { MusicPlayer } from "./MusicPlayer";
 import { LivePresence } from "./LivePresence";
 
-const nav=["WORK","LAB","ABOUT","STACK","NOTES","CONTACT"];
-const navNotes:Record<string,string>={WORK:"SELECTED PROJECTS",LAB:"EXPERIMENTS",ABOUT:"STORY & CAREER",STACK:"TOOLKIT",NOTES:"WRITING",CONTACT:"SAY HELLO"};
+const nav=["WORK","LAB","ABOUT","TRACE","NOTES","CONTACT"];
+const navNotes:Record<string,string>={WORK:"SELECTED PROJECTS",LAB:"SYSTEMS YOU CAN TRY",ABOUT:"STORY & CAREER",TRACE:"HOW THIS PAGE REACHED YOU",NOTES:"WRITING",CONTACT:"SAY HELLO"};
 const commands=[...nav.map(x=>({label:`OPEN ${x}`,path:`/${x.toLowerCase()}`})),{label:"OPEN BEAGINE",path:"/work/beagine"},{label:"SUDO HIRE ELTON",path:"/contact"},{label:"SURPRISE ME",path:"surprise"}];
 
 export function SiteShell({children}:{children:React.ReactNode}){

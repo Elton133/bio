@@ -5,6 +5,59 @@
 export type CaseExtras = { highlights: { value: string; label: string }[]; featureCopy: string[]; writing?: string[] };
 
 export const caseExtras: Record<string, CaseExtras> = {
+  token: {
+    highlights: [
+      { value: "~38K", label: "Parameters in the transformer running in your browser" },
+      { value: "2", label: "Layers, one attention head each, 32-number vectors" },
+      { value: "124M", label: "GPT-2's published parameter count, reproduced by the size calculator" },
+    ],
+    featureCopy: [
+      "The model generates text live, and every token it produces can be opened up.",
+      "Step from tokens to vectors to attention and feed-forward in both layers, then to scores, probabilities and the pick.",
+      "The model's real attention weights are drawn as arcs between tokens, not an illustration.",
+      "Text is split into tokens by a byte-pair-encoding tokenizer written from scratch.",
+      "Change temperature and top-p and watch the probability distribution, and its entropy, change.",
+      "Training uses hand-written backpropagation and Adam, with gradients checked numerically in tests.",
+      "Parameter, FLOP and KV-cache arithmetic that matches GPT-2's published 124M parameters.",
+      "Every part is marked as either a general explanation or a toy model, so nothing is overclaimed.",
+    ],
+    writing: ["token", "transformer", "attention"],
+  },
+  smokescreens: {
+    highlights: [
+      { value: "5", label: "Research brains, from geopolitics to how money and credit work" },
+      { value: "Cited", label: "Every point tied to a numbered source you can open and check" },
+      { value: "Local", label: "The AI runs on your own machine, and your research stays there" },
+    ],
+    featureCopy: [
+      "Geopolitics, learning a subject, changemakers and revolutions, how the system works, and mind and learning.",
+      "It won't state anything it can't point to.",
+      "Every answer carries numbered citations that open the original source.",
+      "Sources that only mention the subject in passing are set aside before they cloud the answer.",
+      "What's established is kept separate from what someone claims and from what's interpretation.",
+      "Each answer includes a timeline, competing views and an honest list of what the evidence can't show.",
+      "The AI runs on your own computer, so nothing you research leaves it.",
+      "Sources are saved to your own archive, so later answers get faster.",
+    ],
+  },
+  packet: {
+    highlights: [
+      { value: "4", label: "Evidence types, tracked on every field: observed, derived, explained, simulated" },
+      { value: "0", label: "High-level HTTP clients. Each layer is done explicitly, in order" },
+      { value: "V1→V3", label: "Web trace first, real packet capture later, in the same Rust binary" },
+    ],
+    featureCopy: [
+      "A real request is made one layer at a time, with each phase timed and recorded separately.",
+      "Each value says how it is known, and the engine cannot emit anything it did not observe or derive.",
+      "A literal waterfall of real timings, plus a journey view, both driven by one playback clock.",
+      "Shows where each protocol sits in both models, with notes where OSI stops fitting reality.",
+      "The full certificate chain, verification result and negotiated TLS details.",
+      "HTTP to TLS record to TCP segment to IP packet, filled in with values that were actually observed.",
+      "A walkthrough of this specific trace, told with its real numbers.",
+      "Resolve once, vet every address, connect only to the vetted IP, with per-phase limits.",
+    ],
+    writing: ["packet", "network", "dns"],
+  },
   beagine: {
     highlights: [
       { value: "6", label: "Person multidisciplinary startup team, led as founder" },

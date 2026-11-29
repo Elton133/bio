@@ -20,7 +20,6 @@ export function HomeHero({ children }: { children: React.ReactNode }) {
       gsap.from(".hero-title span", { yPercent: 110, rotate: 3, duration: 1.25, stagger: .09, ease: "power4.out", delay: .1 });
       gsap.to(".hero-title span:first-child", { xPercent: -14, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
       gsap.to(".hero-title span:last-child", { xPercent: 12, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
-      gsap.fromTo(".manifesto h2", { scale: .82 }, { scale: 1, scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "center center", scrub: 1 } });
       gsap.utils.toArray<HTMLElement>(".reveal").forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
     }, root);
     return () => { clearInterval(timer); ctx.revert(); };
